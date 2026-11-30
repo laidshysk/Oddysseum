@@ -5,10 +5,12 @@ Entities have basic structure that can be built upon, every entity has at least:
 	- hitbox
 
 All entities have
-	hitbox collision shape : the hitbox of the entity, child of the entity root node, this collisionObject2D is in layer 10, it doesn't scan on any mask
-	world collision shape : the collision box of the entity to move around the world and collision with walls or other world collision shapes of other things, this collisionObject2D is in layer 1, it scans on mask 1
+	- hitbox collision shape : the hitbox of the entity, child of the entity root node, this collisionObject2D is in layer 10, it doesn't scan on any mask
+	- world collision shape : the collision box of the entity to move around the world and collision with walls or other world collision shapes of other things, this collisionObject2D is in layer 1, it scans on mask 1
+All entities update their z_index after acting whole in a process func call
 
 ## Enemy (Base)
+
 ### overview
 basic enemy, an entity that can move, pick items, attack and more behaviour
 
@@ -25,7 +27,6 @@ The base enemy has an unarmed collision box for unarmed attacks, this collisionO
 **Properties**
 every enemy has these properties:
 - health
-- mode : behaviour mode, attack, stalk
 - distanceToPlayer : vector distance to player
 - actMode : the "mode" to act of the enemy
 - stalkDistance : distance radius to stalk the player
@@ -38,7 +39,7 @@ every enemy has these properties:
 
 **Methods**:
 - getDistanceToPlayer(): gets the distance to the entity Player as an array from the players global pos - its own self pos
-- enemyAct(delta): it chooses the what the enemy would do based on its actMode variable
+- enemyAct(delta): If the enemy its not in attackCooldown, then it chooses the what the enemy would do based on its actMode variable
 - enemyStalk(_delta): "stalking" the player, it runs around a circunference around the player at a designated radius, it changes direction when it runs randomly.
 	This method uses variables:
 		- multiplier: it acts as a velocity value for the final vector2 to walk through while stalking

@@ -1,5 +1,12 @@
 
 ## World building and mechanics
+
+All Entities have the structure of same order for its world collision shapes and other collision shapes:
+	- root node
+		- worldCollisionShape
+		- Other collision objects(Area2D, etc)
+meaning all entities at their root, the collisionObject2D's collision shape from which it can be obtained its the world collision shape
+
 A couple of considerations on collision shapes and collision masks for all the that there is.
 	- Collision Layer 1 is reserved for Rigid objects such as walls and other stuff.
 	- Collision Layer 1 is reserved also for worldCollision shapes that affect PhysicsBody2D, if an item/object/structure needs to use Area2D as root node, worldCollision shape of it will be in layer 1.
