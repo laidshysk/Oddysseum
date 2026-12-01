@@ -3,7 +3,7 @@ Global functions/signals to access globally
 ### Signals
 mouse_over : signal emitted by every scene for telling the player(soul) that mouse pointer is over them
 mouse_exited : exit signal for mouse_over
-hit_player : *to be implemented*
+player_hit : signal for player to emit when hit something, sends info depending on item used to entities hit
 enemy_hit : signal to emit by an enemy for telling to every object that it hit something, sending the array of objects with the signal
 
 comments:
@@ -16,7 +16,9 @@ Initializes the Globals in a given node via its Globals dictionary
 - insertOverlappingNode(overlappingNodes, node):
 inserts node into overlappingNodes array accordingly to its z_index value
 - initPlayer(playerPart):
-initializes the Global usage elements of the entity player by separate, the soul or the body.
+initializes the Global usage elements of the entity player by separate, the soul or the body. Plus when initializing the player body, changes the isPlayerAlive variable for GlobalData to hold
+- initEnemyEntity(enemy):
+initializes signals for the enemy to respond to and other general stuff if needed
 
 **Comment**
 

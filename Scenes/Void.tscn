@@ -2,7 +2,7 @@
 
 [ext_resource path="res://Scenes/V1 Box.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Scenes/Characters/Player/Player.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Scenes/Characters/Enemy(Base)/Enemy.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Scenes/weapons/firstBlade.tscn" type="PackedScene" id=3]
 
 [node name="Void" type="Node"]
 
@@ -10,7 +10,7 @@
 position = Vector2( -609, 0 )
 
 [node name="Player" parent="." instance=ExtResource( 2 )]
-position = Vector2( -864, -184 )
+position = Vector2( -696, -72 )
 
-[node name="Enemy" parent="." instance=ExtResource( 3 )]
-position = Vector2( -624, -24 )
+[node name="Area2D" parent="." instance=ExtResource( 3 )]
+position = Vector2( -568, -152 )

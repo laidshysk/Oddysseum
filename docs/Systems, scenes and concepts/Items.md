@@ -32,9 +32,9 @@ An item has these base behaviours:
 
 pickedSwitch() : activation function for dealing with control variables if item is picked/dropped
 
-activateItem() : item performs required action, during which it cannot start use again until current use finishes. Use, finish use, can use again.
+activateItem() : item performs required action, during which it cannot start use again until current use finishes. Use, finish use, can use again. Returns to sender info about its activation to use depending on the item type and stuff
 
-An item recognizes when mouse pointer enters itself with a collision shape, then signals of mouse_over/mouse_exited are fired from item through GlobalSignalsEmitter for player soul to acknowledge.
+An item recognizes when mouse pointer enters itself with a collision shape, then signals of mouse_over/mouse_exited are fired from item through GlobalBehaviour for player soul to acknowledge.
 
 **Important note on item usage**
 >activateItem function of an item is itself privately defined accordingly, but all items use the same function name for its usage for easy use.

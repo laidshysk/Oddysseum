@@ -21,13 +21,15 @@ var holdingItem : bool
 var distanceToHoldingItem : int
 var itemInHand
 
+#Aux variable to use anywhere needed
+var aux
+
 func _ready():
 	
 	#AUTOLOAD GLOBALS INITIALIZED
 	#--------------------------------
 	GlobalBehaviour.initGlobals(self)
 	#--------------------------------
-	
 	Globals[\"GlobalBehaviour\"].initPlayer(self)
 	
 	health = 3 # hits
@@ -36,9 +38,7 @@ func _ready():
 	holdingItem = false
 	distanceToHoldingItem = 125 # px
 	self.z_index = int(self.global_position.y)
-	
 	itemInHand = null
-	
 
 func _process(delta):
 	movement(delta)
@@ -61,32 +61,33 @@ func movement(delta):
 # Code functions for items
 #------------------------------------
 func _on_player_body_use_item():
-	itemInHand.activateItem()
+	aux = itemInHand.activateItem()
+	Globals[\"GlobalBehaviour\"].emit_signal(\"player_hit\", aux)
 
-func _on_player_body_pick_item(_nodeUnderMouse):
-	if(_nodeUnderMouse != null):
-		if(_nodeUnderMouse.input_pickable):
-			Globals[\"GlobalData\"].world.remove_child(_nodeUnderMouse)
-			self.add_child(_nodeUnderMouse)
-			itemInHand = _nodeUnderMouse
+func _on_player_body_pick_item(nodeUnderMouse):
+	if(nodeUnderMouse != null):
+		if(nodeUnderMouse.input_pickable):
+			Globals[\"GlobalData\"].world.remove_child(nodeUnderMouse)
+			self.add_child(nodeUnderMouse)
+			itemInHand = nodeUnderMouse
 			holdingItem = true
 			itemInHand.pickedSwitch()
 
 func _on_player_body_drop_item():
 	if(holdingItem):
-		var aux
 		if(cos(itemInHand.rotation_degrees * (PI/180)) >= 0):
 			aux = 1
 			itemInHand.rotation_degrees = 0
 		else:
 			aux = -1
 			itemInHand.rotation_degrees = 180
-		itemInHand.position = get_node(\"worldCollision\").global_position + Vector2(150 * aux,0)
+		itemInHand.position = get_node(\"worldCollisionShape\").global_position + Vector2(150 * aux,0)
 		self.remove_child(itemInHand)
 		Globals[\"GlobalData\"].world.add_child(itemInHand)
 		itemInHand.pickedSwitch()
 		holdingItem = false
 		itemInHand = null
+		aux = null
 
 func hold_item():
 	if(holdingItem):
@@ -94,15 +95,16 @@ func hold_item():
 		itemInHand.rotation_degrees = Globals[\"GlobalData\"].playerSoul.vectorPlayerMouse.angle() * (180/PI)
 #------------------------------------
 
-func _on_player_body_take_damage():
-	health -= 1
-	if(health < 1):
-		Globals[\"GlobalData\"].playerInputControl = false
-		state = \"Dead\"
-		var position = get_node(\"worldCollision\").global_position
-		get_node(\"Sprite\").rotate(deg2rad(90))
-		self.global_position = position
-		
+func _on_player_body_take_damage(nodeList : Array):
+	if(nodeList.has(self)):
+		health -= 1
+		if(health < 1):
+			Globals[\"GlobalData\"].playerInputControl = false
+			Globals[\"GlobalData\"].isPlayerAlive = false
+			state = \"Dead\"
+			var position = get_node(\"worldCollisionShape\").global_position
+			get_node(\"Sprite\").rotate(deg2rad(90))
+			self.global_position = position
 
 
 "
@@ -209,13 +211,15 @@ extents = Vector2( 40, 88 )
 
 [node name="Player" type="KinematicBody2D" groups=["Entity", "Player"]]
 z_as_relative = false
+collision_layer = 16
+collision_mask = 0
 script = SubResource( 2 )
-
-[node name="Sprite" type="Sprite" parent="."]
-texture = ExtResource( 1 )
 
 [node name="soul" type="Node2D" parent="."]
 script = SubResource( 5 )
+
+[node name="Sprite" type="Sprite" parent="."]
+texture = ExtResource( 1 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true

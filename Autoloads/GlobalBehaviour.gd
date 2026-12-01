@@ -4,7 +4,7 @@ extends Node
 #----------------------
 signal mouse_over		# 1 argument, the node
 signal mouse_exited		# 1 argument, the node
-signal hit_player		# 0 arguments
+signal player_hit		# ? arguments
 signal enemy_hit		# 1 argument
 #----------------------
 
@@ -13,7 +13,7 @@ func _ready():
 	#--------------
 	emit_signal("mouse_over", null)
 	emit_signal("mouse_exited", null)
-	emit_signal("hit_player")
+	emit_signal("player_hit", null, null)
 	emit_signal("enemy_hit", null)
 	#--------------
 
@@ -35,7 +35,11 @@ func initPlayer(playerPart):
 			playerPart.Globals["GlobalData"].playerSoul.connect("player_pick_item",playerPart,"_on_player_body_pick_item")
 			playerPart.Globals["GlobalData"].playerSoul.connect("player_drop_item",playerPart,"_on_player_body_drop_item")
 			playerPart.Globals["GlobalData"].playerSoul.connect("player_use_item",playerPart,"_on_player_body_use_item")
-			self.connect("hit_player", playerPart, "_on_player_body_take_damage")
+			self.connect("enemy_hit", playerPart, "_on_player_body_take_damage")
+			GlobalData.isPlayerAlive = true
+
+func initEnemyEntity(enemy):
+	self.connect("player_hit",enemy,"on_enemy_take_damage")
 
 func insertOverlappingNode(overlappingNodes, node):
 	var escapeFlag = false

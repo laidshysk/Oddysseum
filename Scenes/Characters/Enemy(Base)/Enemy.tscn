@@ -13,12 +13,12 @@ var Globals : Dictionary
 var health : int
 var alive : bool
 var actMode : String
+var actionInProgress : bool
 var distanceToPlayer : Vector2
 var stalkDistance : int
 var stalkDistanceArc : float	# ??? no use yet
 var stalkDirection : String
 var overlappingNodes : Array
-var attackCooldown : bool
 
 # Temporary attack mechanic
 #----------------
@@ -30,6 +30,7 @@ func _ready():
 	#AUTOLOAD GLOBALS INITIALIZED
 	#--------------------------------
 	GlobalBehaviour.initGlobals(self)
+	Globals[\"GlobalBehaviour\"].initEnemyEntity(self)
 	#--------------------------------
 	var SpriteNode = get_node(\"Sprite\")
 	stalkDistance = SpriteNode.texture.get_width() * 3
@@ -38,12 +39,11 @@ func _ready():
 	health = 10
 	alive = true
 	actMode = \"Stalk\"
+	actionInProgress = false
 	distanceToPlayer = Vector2(0,0)
 	stalkDistanceArc = (PI/3) * stalkDistance
 	overlappingNodes = []
-	attackCooldown = false
 	self.z_index = int(self.global_position.y)
-	
 	itemInHand = null
 
 
@@ -68,7 +68,7 @@ func getDistanceToPlayer():
 	distanceToPlayer = Globals[\"GlobalData\"].playerBody.global_position - self.global_position
 
 func enemyAct(delta):
-	if(!attackCooldown):
+	if(!actionInProgress):
 		if(actMode == \"Stalk\"):
 			enemyStalk(delta)
 			pass
@@ -97,13 +97,11 @@ func enemyAttack(_delta):
 	if (distanceToPlayer.length() > attackDistance):
 		move_and_slide(distanceToPlayer)
 	elif(!overlappingNodes.empty()):
+		actionInProgress = true
 		if (itemInHand != null):
 			pass
 		else:
-			Globals[\"GlobalBehaviour\"].emit_signal(\"enemy_hit\", overlappingNodes)
-			attackCooldown = true
-			get_node(\"attackCooldownTimer\").start()
-			get_node(\"AnimationPlayer\").play(\"unarmedFist\")
+			get_node(\"attackDelayTimer\").start(0.3)
 	#----------------
 
 func _on_stalkTimer_timeout():
@@ -124,13 +122,22 @@ func _on_clickTimer_timeout():
 			stalkDirection = \"None\"
 
 func _on_attackCooldownTimer_timeout():
-	attackCooldown = false
+	actionInProgress = false
 
 func _on_unarmedCollision_area_entered(area):
 	overlappingNodes.append(area.get_parent())
 
 func _on_unarmedCollision_area_exited(area):
 	overlappingNodes.erase(area.get_parent())
+
+func _on_attackDelayTimer_timeout():
+	Globals[\"GlobalBehaviour\"].emit_signal(\"enemy_hit\", overlappingNodes)
+	get_node(\"attackCooldownTimer\").start()
+	get_node(\"AnimationPlayer\").play(\"unarmedFist\")
+
+func on_enemy_take_damage(nodeList : Array, damage):
+	if(nodeList.has(self)):
+		health -= damage
 "
 
 [sub_resource type="RectangleShape2D" id=1]
@@ -205,6 +212,10 @@ autostart = true
 [node name="attackCooldownTimer" type="Timer" parent="."]
 one_shot = true
 
+[node name="attackDelayTimer" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/unarmedFist = SubResource( 5 )
 
@@ -214,3 +225,4 @@ anims/unarmedFist = SubResource( 5 )
 [connection signal="timeout" from="attackTimer" to="." method="_on_attackTimer_timeout"]
 [connection signal="timeout" from="clickTimer" to="." method="_on_clickTimer_timeout"]
 [connection signal="timeout" from="attackCooldownTimer" to="." method="_on_attackCooldownTimer_timeout"]
+[connection signal="timeout" from="attackDelayTimer" to="." method="_on_attackDelayTimer_timeout"]

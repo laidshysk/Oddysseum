@@ -26,20 +26,21 @@ The base enemy has an unarmed collision box for unarmed attacks, this collisionO
 
 **Properties**
 every enemy has these properties:
-- health
+- health : int
+- state : string to check what state the enemy is in
 - distanceToPlayer : vector distance to player
 - actMode : the "mode" to act of the enemy
+- actionInProgress : flag to check wheter the enemy its doing something to let it finish before doing some other action
 - stalkDistance : distance radius to stalk the player
 - stalkDistanceArc : calculated once, the arc length of travel while stalking (deprecated)
 - stalkDirection : (while stalking) the direction (L or R) for travel while stalking the player, right the radius or left the radius(changes the rotation direction while stalking)
 - overlappingNodes : array to hold how many objects are in the collision box of the item held by enemy (or its unarmed hitbox) at any given time
 - itemInHand : the item held by the enemy, null if none
 - attackDistance :  the distance in pixels the enemy has to stay close to attack with given item(or unarmed)
-- attackCooldown : flag to check if the enemy its in cooldown after attack
 
 **Methods**:
 - getDistanceToPlayer(): gets the distance to the entity Player as an array from the players global pos - its own self pos
-- enemyAct(delta): If the enemy its not in attackCooldown, then it chooses the what the enemy would do based on its actMode variable
+- enemyAct(delta): If the enemy its not doing any action, then it chooses the what the enemy would do based on its actMode variable
 - enemyStalk(_delta): "stalking" the player, it runs around a circunference around the player at a designated radius, it changes direction when it runs randomly.
 	This method uses variables:
 		- multiplier: it acts as a velocity value for the final vector2 to walk through while stalking
@@ -60,3 +61,5 @@ every enemy has these properties:
 - _on_unarmedCollision_area_entered(area): adds the area2D's parent that collisioned with to the overlappingNodes array
 - _on_unarmedCollision_area_exited(area): removes the area2D's parent that exits the unarmedCollision from the overlappingNodes array
 - _on_attackCooldownTimer_timeout(): resets the attackCooldown flag to be able to attack again
+- _on_attackDelayTimer_timeout(): method to properly give the attack by the enemy, its on this timeout to create a "delay" for the player to react, this contains the attack steps!
+- on_enemy_take_damage(nodeList : Array, damage): signal method to check if the enemy has been hit, checks the list, if it's in it, then take the damage value
