@@ -46,7 +46,8 @@ calls the activateItem function of the holding item
 if holding an item, it drops it, otherwise no action
 - hold_item(_itemInHand):
 makes the item follow mouse movement and angle, does not manage item activation
--
+- _on_player_body_take_damage(nodeList : Array):
+reduces health if the the array sent contains the player, "kills" the player if health < 1
 
 ### Soul
 

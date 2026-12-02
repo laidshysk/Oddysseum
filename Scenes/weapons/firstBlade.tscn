@@ -10,7 +10,7 @@ script/source = "extends Area2D
 #--------------------------------
 var Globals : Dictionary
 #--------------------------------
-
+const IDENTIFIER : String = \"FirstBlade\"
 const damage : int = 1
 var isPicked : bool
 var attackAnimation : int		# 0: attackLeftAnim		1: attackRightAnim
@@ -36,9 +36,11 @@ func pickedSwitch():
 	if(not isPicked):
 		isPicked = true
 		get_node(\"worldInteractionShape\").disabled = true
-	elif(isPicked):
+		get_node(\"damageArea/damageAreaShape\").disabled = false
+	else:
 		isPicked = false
 		get_node(\"worldInteractionShape\").disabled = false
+		get_node(\"damageArea/damageAreaShape\").disabled = true
 
 func activateItem():
 	if(not animationResetCooldown):
@@ -174,6 +176,7 @@ func _on_Timer_timeout():
 
 [node name="Area2D" type="Area2D" groups=["Item", "Melee", "Weapon"]]
 z_as_relative = false
+collision_layer = 16
 collision_mask = 0
 script = SubResource( 1 )
 

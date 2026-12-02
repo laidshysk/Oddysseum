@@ -6,6 +6,7 @@ var world
 var playerBody : KinematicBody2D
 var playerSoul : Node2D
 var isPlayerAlive : bool
+
 #----------------------
 
 #Control variables

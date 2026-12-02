@@ -8,8 +8,6 @@
 
 	- Global systems
 		- Global control node
-		- Global Input system
-		- Global signals emitter
 		- Global behaviour functions node
 		- Global Data container
 	- Local/lesser systems scenes

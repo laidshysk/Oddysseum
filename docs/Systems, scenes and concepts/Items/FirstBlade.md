@@ -5,11 +5,12 @@ Description: the sword knows when its picked, dropped, hovered over or exited ov
 
 ## Properties
 
-Properties: damage, isPicked, attackAnimation, animationResetCooldown
+Properties: damage, isPicked, attackAnimation, animationResetCooldown, IDENTIFIER
 damage : damage
 isPicked : bool variable to know if the item is picked
 attackAnimation : the current playing/last played attack animation for memory
 animationResetCooldown : cooldown flag to reset animation to iddle position
+overlappingAreas : array to store the hitboxes that get in contact with the damage area of this weapon
 
 Groups: Item, Weapon, Melee
 

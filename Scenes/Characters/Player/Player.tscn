@@ -61,8 +61,10 @@ func movement(delta):
 # Code functions for items
 #------------------------------------
 func _on_player_body_use_item():
-	aux = itemInHand.activateItem()
-	Globals[\"GlobalBehaviour\"].emit_signal(\"player_hit\", aux)
+	if(itemInHand.is_in_group(\"Weapon\")):
+		if(itemInHand.is_in_group(\"Melee\")):
+			aux = itemInHand.activateItem()
+			Globals[\"GlobalBehaviour\"].emit_signal(\"player_hit\", aux, itemInHand.damage)
 
 func _on_player_body_pick_item(nodeUnderMouse):
 	if(nodeUnderMouse != null):
@@ -170,7 +172,7 @@ func mouseInteractions():
 	
 	if(Globals[\"GlobalData\"].playerInputControl):
 		if(leftClick):
-			if(Globals[\"GlobalData\"].playerBody.holdingItem):
+			if(get_parent().holdingItem):
 				emit_signal(\"player_use_item\")
 			elif(inPlayerReach):
 				emit_signal(\"player_pick_item\", nodeUnderMouse)
@@ -211,8 +213,6 @@ extents = Vector2( 40, 88 )
 
 [node name="Player" type="KinematicBody2D" groups=["Entity", "Player"]]
 z_as_relative = false
-collision_layer = 16
-collision_mask = 0
 script = SubResource( 2 )
 
 [node name="soul" type="Node2D" parent="."]

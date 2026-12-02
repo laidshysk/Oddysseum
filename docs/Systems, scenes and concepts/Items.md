@@ -21,12 +21,12 @@ Or other way:
 An item has these base properties:
 
 	- Type/Kind (via grouping, can be multiple types)
+	- IDENTIFIER (to identify the item)
 	- isPicked
 
 
 ### Behaviours
-An item has these base behaviours:
-
+Base methods for external calling an item:
 	- pickedSwitch()
 	- activateItem()
 
